@@ -557,7 +557,7 @@ jcat_tool_verify_item(JcatToolPrivate *priv, JcatItem *item, GError **error)
 	}
 	if (fn_safe == NULL) {
 		g_autofree gchar *str = NULL;
-		g_autofree gchar **strv = g_new0(gchar *, fns_possible->len);
+		g_autofree gchar **strv = g_new0(gchar *, fns_possible->len + 1);
 		for (guint i = 0; i < fns_possible->len; i++)
 			strv[i] = g_ptr_array_index(fns_possible, i);
 		str = g_strjoinv(" or ", strv);
