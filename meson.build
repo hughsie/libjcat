@@ -162,7 +162,7 @@ if get_option('gnutls_ed25519')
 endif
 
 if get_option('gpg')
-  gpgme = cc.find_library('gpgme')
+  gpgme = dependency('gpgme')
   gpgerror = cc.find_library('gpg-error')
   conf.set('ENABLE_GPG', '1')
   libjcat_deps += gpgme
